@@ -9,6 +9,7 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") });
  * build runs locally, against Supabase/Neon, or in production.
  */
 export const config = {
+  
   port: Number(process.env.PORT || 4000),
   env: process.env.NODE_ENV || "development",
   pg: {

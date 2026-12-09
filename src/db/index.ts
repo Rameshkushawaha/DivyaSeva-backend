@@ -25,7 +25,14 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
   const result = await pool.query<T>(text, params as never[]);
   return result.rows;
 }
-
+export async function checkDatabase() {
+  try {
+    const result = await pool.query("SELECT NOW()");
+    console.log("PostgreSQL connected:", result.rows[0]);
+  } catch (error) {
+    console.error("PostgreSQL connection failed:", error);
+  }
+}
 /** Run one logical unit of work in a transaction. */
 export async function withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
