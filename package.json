@@ -1,0 +1,40 @@
+{
+  "name": "divyaseva-backend",
+  "version": "2.0.0",
+  "description": "DivyaSeva temple platform REST API (Express + TypeScript + PostgreSQL, multi-tenant)",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "db:schema": "node scripts/run-sql.js schema",
+    "db:seed": "node scripts/run-sql.js seed",
+    "db:reset": "node scripts/run-sql.js schema && node scripts/run-sql.js seed",
+    "db:setup": "node scripts/db-setup.js",
+    "db:check": "node scripts/db-check.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

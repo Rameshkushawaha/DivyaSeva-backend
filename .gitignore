@@ -1,0 +1,38 @@
+# Environment — never commit secrets (PGPASSWORD, JWT_SECRET)
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+/node_modules
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# System files
+.DS_Store
+Thumbs.db
